@@ -1,128 +1,49 @@
-# NLP Tools Results
+# NLP tool outputs
 
-This directory contains results from all NLP analysis tools applied to the processed texts.
+Five tools come from the Suite of Automatic Linguistic Analysis Tools (https://www.linguisticanalysistools.org). The readability formulas were computed with `src/features/readability.py`. The PNG file in each tool folder shows the settings used.
 
-## Tools Overview
+| Tool | Version | Measures | Indices extracted | Used in the analysis |
+|---|---|---|---|---|
+| SEANCE | 1.2.0 | sentiment, cognition, social order | 517 | the 20 component scores |
+| TAALES | 2.2 | lexical sophistication | 265 | 265 |
+| TAALED | 1.4.1 | lexical diversity | 38 | 38 |
+| TAASSC | 1.3.8 | syntactic complexity and sophistication | 355 | 355 |
+| TAACO | 2.1.3 | cohesion | 127 | 127 |
+| Readability (py-readability-metrics) | 1.4.5 | readability | 9 | 9 |
 
-All tools except Readability are from https://www.linguisticanalysistools.org - a suite of tools for linguistic analysis.
+This gives 814 features before filtering. Settings are described in Section 4.4 of the thesis.
 
-PNG files in each tool directory show the settings used for analysis.
+## Files
 
-### 1. SEANCE - Sentiment and Emotion Analysis
-**Directory**: `SEANCE/`
+```
+SEANCE/  TAALES/  TAALED/  TAASSC/  TAACO/
+    results_<bin>.csv                 tool output for bins 1-6, one row per text
+    <TOOL>.png                        settings used
+TAALES/
+    results_<bin>_index_coverage.csv  share of words found in each index's database, per text
+    coverage_means.csv                mean coverage of each index
+    coverage_low_details.csv          mean, median, SD, min, max for the low-coverage indices
+Readability/
+    readability_results.csv           nine readability scores per text
+merged_features.csv                   final matrix used by all analyses
+```
 
-Analyzes emotional content and sentiment in texts.
+The per-bin outputs contain 367 texts. Sixteen of them have no X-PHI TQRI scores (e.g. `Stainton2007-STAPAI`) and are dropped when the tools are merged with the scores.
 
-**Output files**:
-- `results_1.csv`, `results_2.csv`, `results_3.csv`, `results_4.csv` - Results for each bin
-- `combined_results.csv` - Merged results from all bins
-- `merged_components_pytania.csv` - SEANCE components merged with individual questionnaire items (points)
-- `merged_score_ratio_components.csv` - SEANCE components merged with overall scores and ratios from questionnaire
+TAALES index coverage is used in feature filtering: of two near-duplicate indices, the one with higher coverage is kept.
 
-### 2. TAACO - Text Cohesion
-**Directory**: `TAACO/`
+TAACO diagnostic files (tokenised texts with sentence and paragraph breaks) are not included because they contain the article text.
 
-Measures text cohesion using various linguistic indices.
+## `merged_features.csv`
 
-**Output files**:
-- `results_1.csv` to `results_4.csv` - Results for each bin
-- `taaco_combined_results.csv` - Merged results from all bins
-- `results_X_diagnostic/` - Diagnostic information for each run
+351 rows (the final corpus) and 1,409 columns:
+- `BIBTEXKEY`
+- 97 outcome columns from `results_sections.csv`: `*_score` and `*_ratio` for the seven sections, and `*_points` for the 83 items
+- all features, with the tool name as a suffix, e.g. `McD_CD_TAALES`, `Dale_Chall_Readability`, `politeness_component_SEANCE`
 
-**Diagnostic Files**:
-TAACO 2.0.4 provides diagnostic output:
-- Basic text statistics (sentences, paragraphs, tokens, types)
-- Tagged files with sentence/paragraph breaks and POS information
-- Helps verify correct processing and understand index calculations
+It is built by:
 
-### 3. TAALED - Lexical Diversity
-**Directory**: `TAALED/`
-
-Calculates lexical diversity metrics.
-
-**Output files**:
-- `results_1.csv` to `results_4.csv` - Results for each bin
-- `taaled_combined_results.csv` - Merged results from all bins
-
-### 4. TAALES - Lexical Sophistication
-**Directory**: `TAALES/`
-
-Analyzes lexical sophistication, word frequency, and psycholinguistic features.
-
-**Output files**:
-- `results_X.csv` - Results for each bin
-- `results_X_index_coverage.csv` - Index coverage statistics for each bin
-- `taales_combined_results.csv` - Merged results from all bins
-
-**Index Coverage**:
-Coverage diagnostics indicate the percentage of words represented in each database:
-- Helps select between similar indices (e.g., Kucera-Francis vs COCA frequencies)
-- LSA and AOE indices show lower coverage due to dimension reduction and exclusion of high-frequency words
-
-**Subdirectory**:
-- `TAALES/converge_check/` - LSA convergence verification
-  - Script: `src/TAALES/converge_checking.py`
-  - Checks if LSA values have converged for reliability
-
-### 5. TAASSC - Syntactic Complexity
-**Directory**: `TAASSC/`
-
-Analyzes syntactic complexity (sentence structure, clauses, etc.).
-
-**Output files**:
-- `results_1.csv` to `results_4.csv` - Results for each bin
-- `taassc_combined_results.csv` - Merged results from all bins
-
-### 6. Readability Metrics
-**Directory**: `Readability/`
-
-Computes traditional readability scores using the `py-readability-metrics` library.
-
-**Metrics calculated**:
-- Flesch Reading Ease
-- Flesch-Kincaid Grade Level
-- Gunning Fog Index
-- Coleman-Liau Index
-- Dale-Chall Readability Score
-- Automated Readability Index (ARI)
-- Linsear Write Formula
-- SMOG Index
-- Spache Readability Formula
-
-Scripts: `src/Readability/readabilty.py`
-
-**Output**:
-- `readability_results.csv` - Readability scores for all texts
-
-## Merged Results
-
-### Main Output Files
-
-**`merged_results_with_everything.csv`**
-- Complete feature set from all 6 tools
-- Contains all linguistic features combined with questionnaire scores, ratios, and points
-- Ready for feature selection and modeling
-- Generated by: `src/NLP_tools_analysis/merge_everything.py`
-
-## Data Processing Workflow
-
-1. **Individual Tool Analysis**: Each tool processes texts and generates category-specific CSVs
-2. **Combination**: Results from categories 1-4 are merged into `*_combined_results.csv`
-3. **Merging All Tools**: All tool results are merged into `merged_results_with_everything.csv`
-
-## Feature Count
-
-Features by tool:
-  - SEANCE: 271
-  - TAALES: 265 
-  - TAALED: 38 
-  - TAASSC: 355 
-  - TAACO: 127
-  - Readability: 9
-
-Results:
-  - Score: 7
-  - Ratio: 7
-  - Points: 82
-
-
+```bash
+python src/features/combine_bins.py     # results_<bin>.csv -> <tool>_combined_results.csv
+python src/features/merge_features.py   # all tools + scores -> merged_features.csv
+```

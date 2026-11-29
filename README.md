@@ -1,105 +1,84 @@
-# Automated Prediction of Methodological Reporting Quality
+# Effectiveness of NLP Methods in Assessing the Quality of Experimental Research Reporting
 
-Master's thesis analyzing 176 experimental philosophy articles using computational linguistics.
+Code and data for the master's thesis by Martyna Maciejewska (University of Warsaw, Faculty of Psychology, 2026; supervisor: Bartosz Maćkiewicz, PhD).
 
-## Overview
+The thesis tests whether interpretable linguistic features of experimental philosophy articles predict the quality of their reporting, as scored with the X-PHI Transparency and Quality of Reporting Inventory (X-PHI TQRI; Maćkiewicz et al., 2025).
 
-This project uses NLP tools to predict the quality of methodology sections in experimental philosophy papers. Features from 6 NLP tools are combined to predict reporting quality scores.
+- **Articles:** 383 scored articles (2007-2024), of which 351 were analysed
+- **Features:** 814 features from six tools (SEANCE, TAALES, TAALED, TAASSC, TAACO, readability formulas), reduced to 323 by filtering
+- **Outcomes:** ratio scores of six inventory sections (Methods Non-Questionnaire was excluded, n = 28)
+- **Models:** Ridge regression (main model), ElasticNet, SVR, Random Forest and Gradient Boosting, all with nested cross-validation
 
-**Data**: 176 articles  
-**Tools**: SEANCE, TAACO, TAALES, TAALED, TAASSC, Readability
+## Article texts are not included
 
-## Quick Start
+The articles are copyrighted, so the PDFs, GROBID TEI files and cleaned texts are not in this repository. `data/articles_manifest.csv` lists every scored article with its bibliographic data, DOI, corpus status and the SHA-256 checksum of each processing stage. This lets you check copies you obtained yourself (see `data/README.md`).
+
+Everything from the NLP tool outputs onwards is included and can be rerun.
+
+## Setup
+
+Python 3.12.7:
 
 ```bash
-# Clone and setup
-git clone https://github.com/MartynaMa/Magisterka_kod.git
-cd Magisterka_kod
+git clone https://github.com/MartynaMa/Effectiveness-of-NLP-Methods.git
+cd Effectiveness-of-NLP-Methods
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**Note**: NLP tool binaries (SEANCE, TAACO, TAALES, TAALED, TAASSC) are not included due to file size limits. See `requirements.txt` for installation instructions.
+The external tools are installed separately (versions are listed in `requirements.txt`): GROBID 0.8.2, OCRmyPDF 16.10.4, and SEANCE, TAALES, TAALED, TAASSC and TAACO from https://www.linguisticanalysistools.org. They are only needed to redo preprocessing and feature extraction.
 
-## Project Structure
+## Running the analysis
 
-```
-Magisterka_kod/
-├── data/                           # Input data and NLP results
-│   ├── results_sections.csv       # Quality scores (target variables)
-│   ├── raw/                        # Raw PDFs and TEI files
-│   │   ├── raw_pdfs/              # Original articles
-│   │   └── tei/                   # GROBID output
-│   ├── tei_poprawione/            # Manually corrected TEI
-│   ├── txt_poprawione/            # Final text files
-│   └── NLP_tools/                 # NLP tool outputs
-│       ├── merged_results_with_everything.csv
-│       ├── SEANCE/
-│       ├── TAACO/
-│       ├── TAALES/
-│       ├── TAALED/
-│       ├── TAASSC/
-│       └── Readability/
-│
-├── results/                        # Analysis outputs
-│   ├── quick_overview/            # Feature filtering results
-│   ├── regression_ratio_all_tools/ # Main regression results
-│   └── SEANCE/                    # SEANCE-specific analyses
-│
-├── src/                            # Source code
-│   ├── preprocessing/             # PDF → text pipeline
-│   ├── NLP_tools_analysis/        # Feature selection & regression
-│   └── SEANCE/                    # SEANCE exploratory analyses
-│
-├── config.py                       # Project paths
-├── main.py                         # Preprocessing pipeline
-└── requirements.txt
+```bash
+python run_analysis.py --list      # show the steps
+python run_analysis.py --from 3    # all analyses, starting from the included data/NLP_tools/merged_features.csv
+python run_analysis.py             # also rebuild merged_features.csv from the per-bin tool outputs
 ```
 
-## Workflow (Simplified)
+Each step is a standalone script in `src/` and can also be run on its own. The model comparison, permutation tests, RFECV, forward selection and Shapley decomposition are the slowest steps.
 
-### 1. Preprocessing (PDF → Text)
+`06_model_comparison.py` runs only Ridge by default. To recompute every model in Table 9:
 
-Convert PDFs to TEI using GROBID (requires GROBID server) to clean TXT files.
+```bash
+python src/analysis/06_model_comparison.py --models Baseline Ridge ElasticNet SVR RandomForest GradientBoosting
+```
 
-Script: `src/preprocessing/`
+All randomised procedures use the seed 42. Every model is evaluated on the same 15 outer folds (5-fold cross-validation repeated 3 times).
 
-Data:  `data/raw`, `data/tei_poprawione`, `data/txt_poprawione`, `data/results_sections.csv`
+## Where each thesis result comes from
 
-Look at main.py  - edit to uncomment preprocessing steps
+| Thesis | Script | Output |
+|---|---|---|
+| Table 3, Appendix A1 (sample) | `01_sample_counts.py`* | `data/articles_manifest.csv` |
+| Table 4, Figure 1 (section scores) | `02_descriptives.py` | `results/descriptives/` |
+| Table 5, Appendix B (feature filtering) | `03_feature_filtering.py` | `results/feature_filtering/` |
+| 5.11 (redundancy: 86% / 57% / 32%) | `04_feature_redundancy.py` | `results/feature_redundancy/` |
+| Tables 6-8, Appendix C (correlations) | `05_correlations.py` | `results/correlations/` |
+| Tables 9-10, Appendix D (model comparison) | `06_model_comparison.py`, `07_model_comparison_tests.py` | `results/model_comparison/` |
+| 5.7 (permutation test) | `08_permutation_test.py` | `results/permutation_test/` |
+| Tables 11-12 (individual tools) | `09_tools_regression.py` | `results/tools_regression/` |
+| Table 13 (RFECV) | `10_rfecv.py` | `results/rfecv/` |
+| Table 14, Figure 2 (forward and top-k selection) | `11_forward_selection.py` | `results/forward_selection/` |
+| Table 15 (Shapley values of tools) | `12_shapley_tools.py` | `results/shapley_decomposition/` |
+| Table 16, Appendix E (Shapley values of features) | `13_shapley_features.py` | `results/shapley_decomposition/` |
+| Appendix F (publication year) | `14_year_confound.py` | `results/year_confound/` |
 
-Use `data/txt_poprawione/` for further analysis, as it was manually cleaned!
+\* needs the private article texts; it is not part of `run_analysis.py`.
 
-### 2. NLP Analysis
+## Repository structure
 
-Generate linguistic features using multiple NLP tools and combine them.
+```
+├── config.py              # all paths and shared constants
+├── run_analysis.py        # runs the analysis steps in thesis order
+├── requirements.txt
+├── data/                  # scores, article manifest, NLP tool outputs (see data/README.md)
+├── src/
+│   ├── preprocessing/     # PDF -> TEI -> text, article manifest
+│   ├── features/          # readability features, merging the tool outputs
+│   └── analysis/          # 01-14: the analyses reported in the thesis
+└── results/               # outputs of src/analysis (see results/README.md)
+```
 
-Run external NLP tools on texts (see tool-specific documentation):
-- SEANCE - sentiment/emotion
-- TAACO - cohesion  
-- TAALES - lexical sophistication
-- TAALED - lexical diversity
-- TAASSC - syntactic complexity
-
-Scripts: `src/NLP_tools_analysis/`,  `src/SEANCE/`, `src/TAALES/`, `src/Readability/`
-
-Data: `data/NLP_tools/`
-
-### 3. Further Analysis
-
-Perform feature selection, and build regression models to predict quality scores.
-
-Scripts: `src/NLP_tools_analysis/`,  `src/SEANCE/`
-
-Data: `results/`
-
-## Documentation
-
-Each directory contains a README with detailed information:
-- `data/README.md` - Data structure
-- `data/NLP_tools/README.md` - NLP tool outputs
-- `src/README.md` - Source code overview
-- `src/NLP_tools_analysis/README.md` - Analysis pipeline
-- `src/SEANCE/README.md` - SEANCE-specific scripts
-- `results/README.md` - Results interpretation
+More details: `src/README.md`, `data/README.md`, `data/NLP_tools/README.md`, `results/README.md`.

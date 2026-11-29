@@ -1,0 +1,7 @@
+target,n_samples,r2_mean,r2_sd,rmse_mean,rmse_sd,mae_mean,mae_sd,rmse_reduction_pct,mae_reduction_pct,folds_above_baseline
+methods_general_ratio,351,0.235,0.0745,0.1896,0.0167,0.1512,0.0141,13.307,14.7628,15/15
+results_ratio,351,0.1174,0.059,0.1979,0.0136,0.1614,0.0123,6.5333,4.6666,15/15
+transparency_ratio,351,0.0826,0.1003,0.2255,0.0197,0.1775,0.0148,6.0916,6.5747,14/15
+conclusions_ratio,351,0.0798,0.0889,0.2123,0.0196,0.1674,0.0145,5.615,5.474,15/15
+methods_questionnaire_ratio,334,0.0561,0.0728,0.1881,0.0143,0.1496,0.0105,3.7121,5.4545,12/15
+theoretical_background_ratio,351,-0.0192,0.0533,0.0473,0.0046,0.032,0.0026,-0.3262,0.7157,8/15

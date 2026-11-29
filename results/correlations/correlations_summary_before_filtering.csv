@@ -1,0 +1,7 @@
+section,n,n_features,n_significant,max_abs_rho,best_feature,best_rho
+transparency,351,803,228,0.2743,hyper_verb_noun_s1_p1_TAALES,0.2743
+theoretical_background,351,803,0,0.2073,adj_ttr_TAACO,-0.2073
+methods_general,351,803,372,0.3844,McD_CD_TAALES,0.3844
+methods_questionnaire,334,803,188,0.2551,COCA_academic_bi_prop_100k_TAALES,-0.2551
+results,351,803,245,0.3084,BNC_Written_Bigram_Proportion_TAALES,-0.3084
+conclusions,351,803,310,0.2854,McD_CD_TAALES,0.2854

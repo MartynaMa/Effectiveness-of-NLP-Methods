@@ -1,0 +1,13 @@
+target,variant,model,n_selected,params,inner_cv_r2,edge_params
+theoretical_background_ratio,max,Ridge,1,{'alpha': 56.2341},0.0272,
+theoretical_background_ratio,1se,Ridge,1,{'alpha': 56.2341},0.0272,
+methods_general_ratio,max,Ridge,293,{'alpha': 562.3413},0.2626,
+methods_general_ratio,1se,Ridge,233,{'alpha': 316.2278},0.3036,
+methods_questionnaire_ratio,max,Ridge,323,{'alpha': 1000.0},0.0644,
+methods_questionnaire_ratio,1se,Ridge,253,{'alpha': 562.3413},0.1137,
+results_ratio,max,Ridge,323,{'alpha': 1778.2794},0.1268,
+results_ratio,1se,Ridge,273,{'alpha': 1000.0},0.1479,
+conclusions_ratio,max,Ridge,323,{'alpha': 1778.2794},0.0516,
+conclusions_ratio,1se,Ridge,213,{'alpha': 562.3413},0.1048,
+transparency_ratio,max,Ridge,313,{'alpha': 1000.0},0.1086,
+transparency_ratio,1se,Ridge,243,{'alpha': 562.3413},0.1486,

@@ -1,0 +1,5 @@
+variant,model,conclusions_ratio,methods_general_ratio,methods_questionnaire_ratio,results_ratio,theoretical_background_ratio,transparency_ratio,mean_r2
+max,Ridge,0.077,0.234,0.057,0.115,-0.019,0.083,0.091
+1se,Ridge,0.066,0.219,0.043,0.088,-0.031,0.067,0.075
+1se,Baseline,-0.03,-0.015,-0.017,-0.009,-0.01,-0.03,-0.018
+max,Baseline,-0.03,-0.015,-0.017,-0.009,-0.01,-0.03,-0.018

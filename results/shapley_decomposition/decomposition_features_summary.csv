@@ -1,0 +1,16 @@
+target,k,r2_k_features,r2_baseline,r2_all_features,coverage_pct,top10_common_with_k30
+methods_general_ratio,30,0.2266,-0.0153,0.235,96.4309,10
+methods_general_ratio,20,0.1829,-0.0153,0.235,77.84,7
+methods_general_ratio,40,0.2319,-0.0153,0.235,98.678,8
+results_ratio,30,0.1703,-0.0093,0.1174,145.0398,10
+results_ratio,20,0.1733,-0.0093,0.1174,147.6566,9
+results_ratio,40,0.164,-0.0093,0.1174,139.7038,9
+transparency_ratio,30,0.0785,-0.0299,0.0826,95.0263,10
+transparency_ratio,20,0.0874,-0.0299,0.0826,105.8029,8
+transparency_ratio,40,0.0788,-0.0299,0.0826,95.3573,6
+conclusions_ratio,30,0.0627,-0.03,0.0798,78.562,10
+conclusions_ratio,20,0.0678,-0.03,0.0798,84.9118,10
+conclusions_ratio,40,0.07,-0.03,0.0798,87.6828,7
+methods_questionnaire_ratio,30,0.1129,-0.0165,0.0561,201.2027,10
+methods_questionnaire_ratio,20,0.0842,-0.0165,0.0561,150.0486,6
+methods_questionnaire_ratio,40,0.1324,-0.0165,0.0561,235.9354,9

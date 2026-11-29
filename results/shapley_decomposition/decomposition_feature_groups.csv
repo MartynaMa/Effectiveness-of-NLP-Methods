@@ -1,0 +1,32 @@
+target,group_07,n_features,features,sum_shapley_r2,mean_shapley_r2,sum_share_pct
+methods_general_ratio,9.0,2,Spache_Readability; Dale_Chall_Readability,0.033,0.0165,13.6536
+methods_general_ratio,6.0,2,determiners_TAACO; SUBTLEXus_Freq_AW_TAALES,0.0162,0.0081,6.7057
+methods_general_ratio,7.0,2,COCA_academic_bi_prop_100k_TAALES; COCA_academic_tri_prop_10k_TAALES,0.0147,0.0073,6.0645
+methods_general_ratio,8.0,4,Brown_Freq_AW_Log_TAALES; BNC_Written_Freq_AW_Log_TAALES; lexical_density_tokens_TAALED; COCA_Academic_Frequency_CW_TAALES,0.0143,0.0036,5.9222
+methods_general_ratio,12.0,2,pronoun_density_TAACO; unattended_demonstratives_TAACO,0.0096,0.0048,3.9561
+methods_general_ratio,11.0,2,nominal_deps_stdev_TAASSC; dobj_NN_stdev_TAASSC,0.007,0.0035,2.8948
+results_ratio,21.0,3,COCA_academic_bi_prop_100k_TAALES; COCA_academic_tri_prop_10k_TAALES; COCA_Academic_Range_Log_AW_TAALES,0.0178,0.0059,9.9391
+results_ratio,13.0,2,Dale_Chall_Readability; Spache_Readability,0.0137,0.0069,7.6493
+results_ratio,20.0,4,lexical_density_tokens_TAALED; BNC_Written_Freq_AW_Log_TAALES; COCA_Academic_Frequency_CW_TAALES; Brown_Freq_AW_Log_TAALES,0.0069,0.0017,3.8176
+results_ratio,8.0,2,determiners_TAACO; SUBTLEXus_Freq_AW_TAALES,0.0036,0.0018,1.9788
+transparency_ratio,4.0,2,Word Count_TAALES; basic_ncontent_types_TAALED,0.0304,0.0152,28.0577
+transparency_ratio,1.0,2,COCA_academic_tri_prop_10k_TAALES; Core_AFL_Normed_TAALES,0.0138,0.0069,12.7638
+transparency_ratio,15.0,2,news_lemma_construction_attested_TAASSC; acad_lemma_construction_attested_TAASSC,0.011,0.0055,10.128
+transparency_ratio,5.0,2,Dale_Chall_Readability; Spache_Readability,0.0086,0.0043,7.9321
+transparency_ratio,8.0,4,COCA_Academic_Frequency_CW_TAALES; TL_Freq_CW_TAALES; Brown_Freq_AW_Log_TAALES; lexical_density_tokens_TAALED,0.0046,0.0011,4.2073
+transparency_ratio,2.0,3,msttr50_aw_TAALED; lemma_mattr_TAACO; hdd42_aw_TAALED,0.0044,0.0015,4.0176
+transparency_ratio,10.0,2,COCA_academic_bi_prop_100k_TAALES; COCA_Academic_Range_Log_AW_TAALES,0.0032,0.0016,2.939
+transparency_ratio,11.0,2,pronoun_density_TAACO; unattended_demonstratives_TAACO,0.0029,0.0014,2.6415
+transparency_ratio,7.0,2,BNC_Written_Freq_AW_Log_TAALES; Sem_D_TAALES,0.0007,0.0003,0.612
+conclusions_ratio,16.0,2,Spache_Readability; Dale_Chall_Readability,0.0168,0.0084,18.1122
+conclusions_ratio,6.0,4,SUBTLEXus_Freq_AW_TAALES; determiners_TAACO; COCA_Academic_Frequency_AW_TAALES; hdd42_aw_TAALED,0.0118,0.003,12.7453
+conclusions_ratio,17.0,2,OG_N_TAALES; Coleman_Liau_Readability,0.0048,0.0024,5.215
+conclusions_ratio,13.0,3,Brown_Freq_AW_Log_TAALES; lexical_density_tokens_TAALED; COCA_Academic_Frequency_CW_TAALES,0.0026,0.0009,2.7567
+conclusions_ratio,11.0,2,pobj_stdev_TAASSC; nominal_deps_stdev_TAASSC,0.0004,0.0002,0.3913
+conclusions_ratio,12.0,2,BNC_Written_Freq_AW_Log_TAALES; Sem_D_TAALES,-0.0006,-0.0003,-0.6304
+methods_questionnaire_ratio,4.0,2,cl_ndeps_std_dev_TAASSC; acad_construction_attested_TAASSC,0.0213,0.0106,16.434
+methods_questionnaire_ratio,3.0,2,acad_lemma_construction_attested_TAASSC; news_lemma_construction_attested_TAASSC,0.0045,0.0023,3.4984
+methods_questionnaire_ratio,10.0,2,COCA_academic_bi_prop_100k_TAALES; COCA_academic_tri_prop_10k_TAALES,0.004,0.002,3.1112
+methods_questionnaire_ratio,16.0,2,nominal_deps_stdev_TAASSC; dobj_NN_stdev_TAASSC,-0.0007,-0.0004,-0.5515
+methods_questionnaire_ratio,19.0,3,Dale_Chall_Readability; COCA_Academic_Frequency_CW_TAALES; Brown_Freq_AW_Log_TAALES,-0.001,-0.0003,-0.7945
+methods_questionnaire_ratio,14.0,3,mag_lemma_attested_TAASSC; fic_lemma_attested_TAASSC; news_lemma_attested_TAASSC,-0.0033,-0.0011,-2.5601

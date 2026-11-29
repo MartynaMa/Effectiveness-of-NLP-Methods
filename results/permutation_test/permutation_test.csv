@@ -1,0 +1,7 @@
+target,n,r2,null_mean,null_sd,null_95th,null_max,n_null_ge_r2,p_value,p_holm,significant
+transparency_ratio,351,0.0826,-0.0241,0.0104,-0.0094,0.027,0,0.001,0.006,True
+theoretical_background_ratio,351,-0.0192,-0.0285,0.0152,-0.0111,0.04,276,0.2767,0.2767,False
+methods_general_ratio,351,0.235,-0.0231,0.0096,-0.0093,0.0147,0,0.001,0.006,True
+methods_questionnaire_ratio,334,0.0561,-0.024,0.0101,-0.0106,0.0387,0,0.001,0.006,True
+results_ratio,351,0.1174,-0.0233,0.0099,-0.0097,0.0217,0,0.001,0.006,True
+conclusions_ratio,351,0.0798,-0.0238,0.0105,-0.0092,0.0054,0,0.001,0.006,True

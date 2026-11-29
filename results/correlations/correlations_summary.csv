@@ -1,0 +1,7 @@
+section,n,n_features,n_significant,max_abs_rho,best_feature,best_rho
+transparency,351,323,59,0.2463,COCA_Academic_Frequency_CW_TAALES,-0.2463
+theoretical_background,351,323,1,0.2073,adj_ttr_TAACO,-0.2073
+methods_general,351,323,137,0.3844,McD_CD_TAALES,0.3844
+methods_questionnaire,334,323,59,0.2551,COCA_academic_bi_prop_100k_TAALES,-0.2551
+results,351,323,84,0.2969,COCA_academic_bi_prop_100k_TAALES,-0.2969
+conclusions,351,323,100,0.2854,McD_CD_TAALES,0.2854

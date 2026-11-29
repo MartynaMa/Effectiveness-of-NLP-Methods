@@ -1,0 +1,16 @@
+target,method,r2_full_model,max_r2,k_at_max,max_pct_of_full,k_1se,k_50pct,k_75pct,k_90pct
+transparency_ratio,forward_pool50,0.0826,0.0612,2,74.1438,2,2.0,,
+transparency_ratio,forward_pool100,0.0826,0.0579,2,70.1161,2,2.0,,
+transparency_ratio,kbest,0.0826,0.0489,50,59.2536,2,11.0,,
+methods_general_ratio,forward_pool50,0.235,0.1926,50,81.9575,42,1.0,42.0,
+methods_general_ratio,forward_pool100,0.235,0.1808,50,76.9348,18,1.0,50.0,
+methods_general_ratio,kbest,0.235,0.1926,50,81.9575,33,1.0,33.0,
+methods_questionnaire_ratio,forward_pool50,0.0561,0.071,50,126.4872,8,5.0,7.0,8.0
+methods_questionnaire_ratio,forward_pool100,0.0561,0.0575,8,102.4671,6,6.0,6.0,7.0
+methods_questionnaire_ratio,kbest,0.0561,0.071,50,126.4872,28,23.0,28.0,30.0
+results_ratio,forward_pool50,0.1174,0.1149,50,97.8591,37,3.0,35.0,41.0
+results_ratio,forward_pool100,0.1174,0.0757,49,64.4823,2,45.0,,
+results_ratio,kbest,0.1174,0.1219,22,103.851,15,2.0,6.0,17.0
+conclusions_ratio,forward_pool50,0.0798,0.0435,50,54.468,33,45.0,,
+conclusions_ratio,forward_pool100,0.0798,0.0249,5,31.1736,1,,,
+conclusions_ratio,kbest,0.0798,0.0498,7,62.4651,1,4.0,,

@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Results
+*.log
+
+# Git metadata from subprojects
+data/NLP_tools/TAACO/TAACO/.git/
+
+# Large NLP tool binaries (>100MB)
+data/NLP_tools/*/tools/
+**/SEANCE_*
+**/TAALED_*
+**/TAASSC_*
+**/TAALES_*
+**/TAACO_*
+*.app
+*.jar
+*.kdk
+
+
+# Copyrighted article texts - never publish
+# (PDFs, GROBID TEI, cleaned TXT and TAACO diagnostic token dumps)
+data/raw/
+data/tei_poprawione/
+data/txt_poprawione/
+data/NLP_tools/TAACO/*_diagnostic/
+*.pdf
+!results/**/*.pdf
+*.tei.xml

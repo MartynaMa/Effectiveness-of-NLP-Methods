@@ -1,0 +1,7 @@
+model,mean_r2
+ElasticNet,0.0949
+Ridge,0.0919
+RandomForest,0.0883
+GradientBoosting,0.0867
+SVR,0.0807
+Baseline,-0.0184

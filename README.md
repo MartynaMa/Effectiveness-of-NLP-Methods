@@ -39,7 +39,7 @@ python run_analysis.py             # also rebuild merged_features.csv from the p
 
 Each step is a standalone script in `src/` and can also be run on its own. The model comparison, permutation tests, RFECV, forward selection and Shapley decomposition are the slowest steps.
 
-`06_model_comparison.py` runs only Ridge by default. To recompute every model in Table 9:
+`run_analysis.py` runs all models; run on its own, `06_model_comparison.py` computes only Ridge. To recompute every model in Table 9 separately:
 
 ```bash
 python src/analysis/06_model_comparison.py --models Baseline Ridge ElasticNet SVR RandomForest GradientBoosting

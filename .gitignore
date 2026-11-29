@@ -32,6 +32,7 @@ data/NLP_tools/TAACO/TAACO/.git/
 
 # Large NLP tool binaries (>100MB)
 data/NLP_tools/*/tools/
+data/NLP_tools/*/*_combined_results.csv
 **/SEANCE_*
 **/TAALED_*
 **/TAASSC_*

@@ -3,7 +3,7 @@
 Year is taken from BIBTEXKEY (e.g. "White2015-WHIEPI-5" -> 2015).
 1. Association of year with the ratio scores: Spearman correlations, Holm correction (6 sections).
    Correlations with text length (log Word Count_TAALES) are reported for comparison.
-2. Association of year with each feature: Spearman correlations (Bonferroni in Table F2).
+2. Association of year with each feature: Spearman correlations with Bonferroni correction (Table F2).
 3. On the same 15 folds (RepeatedKFold 5 x 3), for each section:
    - R² of year alone (year + year², linear regression),
    - R² of the linguistic features alone (Ridge),
@@ -125,6 +125,7 @@ def main():
         "p_with_year": [spearmanr(year, df[f], nan_policy="omit")[1] for f in features],
         "rho_with_length": [spearmanr(log_len, df[f], nan_policy="omit")[0] for f in features],
     })
+    fy["p_bonferroni"] = np.minimum(fy["p_with_year"] * len(fy), 1)
     fy["abs_rho"] = fy["rho_with_year"].abs()
     fy = fy.sort_values("abs_rho", ascending=False).drop(columns="abs_rho")
     fy.round(4).to_csv(YEAR_CONFOUND_FEATURES_CSV, index=False)

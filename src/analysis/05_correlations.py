@@ -1,7 +1,7 @@
 """Spearman correlations of the linguistic features with the section ratio scores (RQ1).
 
 Features: all TAALES, TAALED, TAASSC, TAACO and Readability features plus the 20 SEANCE components;
-constant columns, Bin_Readability and duplicate text-length measures are skipped (as in the models).
+constant columns and duplicate text-length measures are skipped (as in the models).
 Multiple testing: Benjamini-Hochberg FDR, separately within each section.
 
 Default: filtered features (323; Tables 6-8, Appendix Table C1 "after").
@@ -39,14 +39,14 @@ TOP_N = 10
 
 
 def select_features(df):
-    """SEANCE components only; no constant columns, Bin_Readability or duplicate length measures."""
+    """SEANCE components only; no constant columns or duplicate length measures."""
     features = []
     for col in df.columns:
         if not col.endswith(tuple(f"_{t}" for t in TOOLS)):
             continue
         if col.endswith("_SEANCE") and "_component_" not in col:
             continue
-        if col == "Bin_Readability" or col in LENGTH_DUPLICATES:
+        if col in LENGTH_DUPLICATES:
             continue
         if df[col].nunique(dropna=True) <= 1:  # constant column
             continue
@@ -97,18 +97,18 @@ def main():
             })
 
     res = pd.DataFrame(rows)
-    res["p_fdr"] = res.groupby("section")["p"].transform(fdr_bh)  # FDR osobno w każdej sekcji
+    res["p_fdr"] = res.groupby("section")["p"].transform(fdr_bh)  # FDR separately within each section
     res["significant"] = res["p_fdr"] < ALPHA
     res["abs_rho"] = res["rho"].abs()
     res = res.sort_values(["section", "abs_rho"], ascending=[True, False])
 
-    # top N cech dla każdej sekcji
+    # top N features in each section
     top = res.groupby("section", sort=False).head(TOP_N)
 
-    # najlepsza cecha z każdego narzędzia dla każdej sekcji
+    # strongest feature of each tool in each section
     best_per_tool = res.groupby(["section", "tool"], sort=False).head(1)
 
-    # podsumowanie dla sekcji
+    # summary per section
     summary = res.groupby("section", sort=False).agg(
         n=("n", "first"),
         n_features=("feature", "count"),

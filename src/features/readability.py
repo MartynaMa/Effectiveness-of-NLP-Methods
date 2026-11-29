@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import BINS, MIN_TEXT_LENGTH, READABILITY_RESULTS_CSV, TXT_CORRECTED_DIR
 
 
-def extract_readability(filepath, bin_num=None):
+def extract_readability(filepath):
     """Return a dict with the file name and readability metrics, or None if the file cannot be used."""
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
@@ -93,7 +93,7 @@ def main():
         txt_files = list(bin_dir.glob('*.txt'))
 
         for txt_file in txt_files:
-            result = extract_readability(txt_file, bin_num=bin_num)
+            result = extract_readability(txt_file)
             if result:
                 results.append(result)
                 successful += 1

@@ -1,6 +1,6 @@
 """OCR for PDFs that GROBID could not read directly (OCRmyPDF 16.10.4).
 
-The PDFs listed in the thesis (Section 2) as requiring OCR were processed with
+The PDFs listed in the thesis (Section 5.1) as requiring OCR were processed with
 this function before conversion with GROBID.
 Input:  data/raw/problematyczne_raw_pdfs/<bin>/<key>.pdf
 Output: data/raw/problematyczne_pdfs_processed/<bin>/<key>.pdf

@@ -1,30 +1,24 @@
 target,model,params,inner_cv_r2,edge_params
-transparency_ratio,Ridge,{'alpha': 1000.0},0.1013,
 transparency_ratio,ElasticNet,"{'alpha': 1.0, 'l1_ratio': 0.01}",0.0978,l1_ratio=0.01
 transparency_ratio,SVR,"{'C': 1, 'epsilon': 0.3, 'gamma': 0.003}",0.1167,
 transparency_ratio,RandomForest,"{'max_depth': 20, 'max_features': 0.3, 'min_samples_leaf': 5}",0.0848,
 transparency_ratio,GradientBoosting,"{'learning_rate': 0.005, 'max_depth': 6, 'min_samples_leaf': 5, 'n_estimators': 1000}",0.1019,learning_rate=0.005; max_depth=6; min_samples_leaf=5; n_estimators=1000
-theoretical_background_ratio,Ridge,{'alpha': 10000.0},-0.0079,
 theoretical_background_ratio,ElasticNet,"{'alpha': 0.0178, 'l1_ratio': 0.5}",-0.0087,l1_ratio=0.5
 theoretical_background_ratio,SVR,"{'C': 1, 'epsilon': 0.3, 'gamma': 0.003}",-0.0004,
 theoretical_background_ratio,RandomForest,"{'max_depth': 3, 'max_features': 'log2', 'min_samples_leaf': 5}",0.0025,max_depth=3
 theoretical_background_ratio,GradientBoosting,"{'learning_rate': 0.005, 'max_depth': 6, 'min_samples_leaf': 10, 'n_estimators': 200}",-0.0047,learning_rate=0.005; max_depth=6; n_estimators=200
-methods_general_ratio,Ridge,{'alpha': 562.3},0.2411,
 methods_general_ratio,ElasticNet,"{'alpha': 0.5623, 'l1_ratio': 0.01}",0.2363,l1_ratio=0.01
 methods_general_ratio,SVR,"{'C': 3, 'epsilon': 0.3, 'gamma': 0.0003}",0.2516,
 methods_general_ratio,RandomForest,"{'max_depth': 6, 'max_features': 0.3, 'min_samples_leaf': 2}",0.2279,
 methods_general_ratio,GradientBoosting,"{'learning_rate': 0.01, 'max_depth': 4, 'min_samples_leaf': 10, 'n_estimators': 1000}",0.2694,n_estimators=1000
-methods_questionnaire_ratio,Ridge,{'alpha': 1000.0},0.0644,
 methods_questionnaire_ratio,ElasticNet,"{'alpha': 0.5623, 'l1_ratio': 0.02}",0.0782,
 methods_questionnaire_ratio,SVR,"{'C': 100, 'epsilon': 0.3, 'gamma': 3e-06}",0.0795,C=100; gamma=3e-06
 methods_questionnaire_ratio,RandomForest,"{'max_depth': 10, 'max_features': 0.3, 'min_samples_leaf': 5}",0.0655,
 methods_questionnaire_ratio,GradientBoosting,"{'learning_rate': 0.03, 'max_depth': 4, 'min_samples_leaf': 5, 'n_estimators': 200}",0.1107,learning_rate=0.03; min_samples_leaf=5; n_estimators=200
-results_ratio,Ridge,{'alpha': 1778.3},0.1268,
 results_ratio,ElasticNet,"{'alpha': 0.5623, 'l1_ratio': 0.02}",0.1405,
 results_ratio,SVR,"{'C': 100, 'epsilon': 0.3, 'gamma': 3e-06}",0.1246,C=100; gamma=3e-06
 results_ratio,RandomForest,"{'max_depth': 10, 'max_features': 'sqrt', 'min_samples_leaf': 1}",0.1132,
 results_ratio,GradientBoosting,"{'learning_rate': 0.01, 'max_depth': 6, 'min_samples_leaf': 5, 'n_estimators': 500}",0.1046,max_depth=6; min_samples_leaf=5
-conclusions_ratio,Ridge,{'alpha': 1778.3},0.0516,
 conclusions_ratio,ElasticNet,"{'alpha': 1.7783, 'l1_ratio': 0.01}",0.0317,l1_ratio=0.01
 conclusions_ratio,SVR,"{'C': 0.3, 'epsilon': 0.1, 'gamma': 0.001}",0.0325,epsilon=0.1
 conclusions_ratio,RandomForest,"{'max_depth': 6, 'max_features': 0.3, 'min_samples_leaf': 1}",0.0723,

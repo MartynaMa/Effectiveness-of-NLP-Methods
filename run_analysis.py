@@ -26,7 +26,7 @@ STEPS = [
     ("src/analysis/04_feature_redundancy.py", []),
     ("src/analysis/05_correlations.py", []),
     ("src/analysis/05_correlations.py", ["--before-filtering"]),
-    ("src/analysis/06_model_comparison.py", []),
+    ("src/analysis/06_model_comparison.py", ["--models", "Baseline", "Ridge", "ElasticNet", "SVR", "RandomForest", "GradientBoosting"]),
     ("src/analysis/07_model_comparison_tests.py", []),
     ("src/analysis/08_permutation_test.py", []),
     ("src/analysis/09_tools_regression.py", []),
